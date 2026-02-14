@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>For My Love ❤️</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff5f8f, #ff9a9e, #fad0c4);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: white;
+        }
+
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 20px;
+            animation: float 8s linear infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) scale(0.8);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-10vh) scale(1.4);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 30px;
+            min-height: 100vh;
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 60px;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 22px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 700px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .message {
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .buttons {
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+            margin: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-love {
+            background: #ff2f6d;
+            color: white;
+        }
+
+        .btn-love:hover {
+            transform: scale(1.1);
+        }
+
+        .btn-sorry {
+            background: white;
+            color: #ff2f6d;
+        }
+
+        .btn-sorry:hover {
+            transform: scale(1.1);
+        }
+
+        .popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .popup-card {
+            background: white;
+            color: #333;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        .popup-card h3 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 40px;
+            color: #ff2f6d;
+        }
+
+        .close {
+            margin-top: 20px;
+            background: #ff2f6d;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="hearts"></div>
+
+    <div class="container">
+        <h1>Happy Valentine's Day ❤️</h1>
+        <h2>For the most beautiful soul in my life</h2>
+
+        <div class="card">
+            <p class="message">
+                My love, this Valentine’s Day is not just about roses, chocolates, or cute words —
+                it’s about you. About us. About everything we’ve built together.
+                <br><br>
+                I know I’m not perfect. I make mistakes. I say the wrong things sometimes.
+                I hurt you without meaning to — and for that, I’m truly sorry.
+                <br><br>
+                Please forgive me for the moments I failed to understand you,
+                for the times I didn’t listen properly,
+                and for the times I made you feel less loved than you deserve.
+                <br><br>
+                But one thing I want you to know with all my heart is this:
+                I love you more than words, more than distance, more than ego,
+                more than my own pride.
+                <br><br>
+                You are my Valentine, my peace, my home, my forever. 💖
+            </p>
+
+            <div class="buttons">
+                <button class="btn-love" onclick="showLove()">Open My Heart 💌</button>
+                <button class="btn-sorry" onclick="showSorry()">A Special Apology 🥺</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="popup" id="lovePopup">
+        <div class="popup-card">
+            <h3>I Love You ❤️</h3>
+            <p>
+                I choose you. Today. Tomorrow. Always.
+                In every universe. In every lifetime.
+                No matter what happens, my heart belongs to you My Babyyy.
+            </p>
+            <button class="close" onclick="closePopup()">Close</button>
+        </div>
+    </div>
+
+    <div class="popup" id="sorryPopup">
+        <div class="popup-card">
+            <h3>I'm Sorry 💔</h3>
+            <p>
+                I never want to be the reason for your tears.
+                I never want to be the cause of your pain.
+                Please forgive me for everything I did wrong.
+                I promise to love you better, understand you better,
+                and treat your heart with the care it deserves.
+            </p>
+            <button class="close" onclick="closePopup()">Forgive Me ❤️</button>
+        </div>
+    </div>
+
+    <script>
+        const heartsContainer = document.querySelector('.hearts');
+
+        for (let i = 0; i < 40; i++) {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (5 + Math.random() * 5) + 's';
+            heart.style.fontSize = (12 + Math.random() * 25) + 'px';
+            heartsContainer.appendChild(heart);
+        }
+
+        function showLove() {
+            document.getElementById('lovePopup').style.display = 'flex';
+        }
+
+        function showSorry() {
+            document.getElementById('sorryPopup').style.display = 'flex';
+        }
+
+        function closePopup() {
+            document.getElementById('lovePopup').style.display = 'none';
+            document.getElementById('sorryPopup').style.display = 'none';
+        }
+    </script>
+
+</body>
+
+</html>
